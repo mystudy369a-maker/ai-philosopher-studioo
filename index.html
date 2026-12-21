@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#171411"><title>AI Philosopher Studio</title>
+<link rel="stylesheet" href="/style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<div class="app-shell">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="brand-mark">Ψ</div><div><b>AI PHILOSOPHER</b><small>STUDIO</small></div></div>
+  <div class="side-label">CREATE</div>
+  <button class="nav active" data-view="create">✦ <span>Create video</span></button>
+  <button class="nav" data-view="script">▤ <span>Script & storyboard</span></button>
+  <button class="nav" data-view="projects">▣ <span>My projects</span></button>
+  <div class="side-label">PUBLISH</div>
+  <button class="nav" data-view="youtube">▶ <span>YouTube studio</span></button>
+  <button class="nav" data-view="guide">ⓘ <span>Free setup guide</span></button>
+  <div class="sidebar-bottom"><span class="free-pill">NO LOGIN · NO PAYMENT</span><small>Projects are saved on this device. No account required.</small></div>
+</aside>
+<main class="main">
+<header class="topbar"><button class="menu" id="menuBtn">☰</button><span class="eyebrow">CINEMATIC WISDOM WORKSHOP</span><div class="top-actions"><span class="free-label">FREE-FIRST BUILD</span><button class="gold-btn" id="newProject">＋ New video</button></div></header>
+
+<section class="view active" id="createView">
+  <div class="hero">
+    <div class="hero-copy"><span class="eyebrow gold">FROM BIG QUESTIONS TO BIG-SCREEN STORIES</span>
+      <h1>Ideas deserve<br><em>cinematic life.</em></h1>
+      <p>Create thoughtful philosophy videos with one central AI Philosopher, cinematic nature scenes, meaningful visuals and narration — for YouTube videos and Shorts.</p>
+      <div class="hero-tags"><span>16:9 YouTube</span><span>9:16 Shorts</span><span>Hindi + English</span></div>
+    </div>
+    <div class="stage stage-3d">
+      <canvas id="philosopherCanvas" aria-label="Interactive 3D philosopher preview"></canvas>
+      <div class="avatar-status" id="avatarStatus">3D SCENE INITIALIZING</div>
+      <div class="stage-name"><b>THE PHILOSOPHER</b><small id="avatarSubstatus">INTERACTIVE 3D PREVIEW · MODEL-READY</small></div>
+    </div>
+  </div>
+  <div class="creator-layout">
+    <div class="form-panel">
+      <div class="panel-heading"><span class="step">01</span><div><span class="eyebrow">START WITH AN IDEA</span><h2>What should we explore?</h2></div></div>
+      <label class="field-label" for="topic">Video topic or central question</label>
+      <textarea id="topic" rows="3" placeholder="Example: Kya paisa insaan ko khush kar sakta hai? / Can money make us happy?"></textarea>
+      <div class="two-fields">
+        <label class="field-label">Narration language<select id="language"><option value="Hindi">Hindi</option><option value="English">English</option><option value="Hinglish">Hinglish</option></select></label>
+        <label class="field-label">Video duration<select id="duration"><option>1 minute</option><option selected>3 minutes</option><option>5 minutes</option><option>10 minutes</option><option>20 minutes</option></select></label>
+      </div>
+      <div class="field-label">YouTube outputs</div>
+      <div class="format-options"><label><input type="checkbox" id="landscape" checked><span><b>16:9</b><small>Long-form video</small></span></label><label><input type="checkbox" id="shorts" checked><span><b>9:16</b><small>YouTube Shorts</small></span></label></div>
+      <div class="field-label">Visual direction</div>
+      <div class="visual-choice"><div class="visual-swatch"><span>✦</span></div><div><b>Philosopher + cinematic nature</b><small>Ancient library, mountains, forests, oceans, stars and symbolic scenes selected to match the topic.</small></div><span class="selected">SELECTED</span></div>
+      <button class="gold-btn generate-btn" id="generateBtn">✦ Generate script & storyboard <span>↗</span></button>
+      <p class="micro-note">The free AI endpoint needs a configured Cloudflare Workers AI binding. No paid API key is embedded in this website.</p>
+    </div>
+    <div class="preview-panel">
+      <span class="eyebrow gold">YOUR VIDEO CONCEPT</span><div class="preview-screen"><div class="mountain m1"></div><div class="mountain m2"></div><div class="sun"></div><div class="preview-person">Ψ</div><div class="screen-caption">A QUESTION WORTH ASKING</div><div class="screen-ratio">16:9 / 9:16</div></div>
+      <h3>One philosopher. A world of visual ideas.</h3><p>The Philosopher remains the narrator and intellectual guide. Topic-matched scenes support the story instead of replacing it with random stock footage.</p>
+      <div class="mini-points"><span>✦ Scene-by-scene visual plan</span><span>✦ Narration-ready script</span><span>✦ Subtitle-friendly paragraphs</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="scriptView">
+  <div class="page-title"><span class="eyebrow gold">YOUR STORY, FRAME BY FRAME</span><h1>Script & storyboard</h1><p>Review the generated narration and visual plan before rendering. You can edit the script and save the project locally.</p></div>
+  <div id="emptyScript" class="empty-state">Your script and storyboard will appear here after generation.</div>
+  <div id="scriptWorkspace" hidden>
+    <div class="script-toolbar"><div><span class="eyebrow">GENERATED PROJECT</span><h2 id="scriptTitle">Untitled philosophy film</h2></div><button class="small-btn" id="saveProject">Save project</button></div>
+    <label class="field-label" for="scriptText">Narration script (editable)</label><textarea id="scriptText" class="script-editor" rows="16"></textarea>
+    <section class="voice-panel" aria-labelledby="voiceHeading">
+      <div class="voice-panel-head"><div><span class="eyebrow gold">BROWSER-NATIVE · NO API KEY</span><h2 id="voiceHeading">Narration studio</h2></div><span class="voice-chip">FREE VOICE PREVIEW</span></div>
+      <p class="voice-description">Apne script ko device/browser ki available Hindi ya English voice mein suno. Voice quality aur available speakers phone ke hisaab se alag ho sakte hain.</p>
+      <div class="voice-controls">
+        <label class="field-label">Voice<select id="voiceSelect"><option value="">Loading available voices…</option></select></label>
+        <label class="field-label">Speaking speed <span id="voiceRateLabel">1.0×</span><input id="voiceRate" type="range" min="0.7" max="1.3" step="0.1" value="1"></label>
+      </div>
+      <div class="voice-buttons">
+        <button class="gold-btn" id="speakBtn">▶ Play narration</button>
+        <button class="small-btn" id="pauseVoiceBtn" disabled>Ⅱ Pause</button>
+        <button class="small-btn" id="stopVoiceBtn" disabled>■ Stop</button>
+      </div>
+      <p class="voice-status" id="voiceStatus" role="status">Ready. Play narration to hear your script.</p>
+      <p class="voice-note">Speaking animation is approximate, not phoneme-perfect lip-sync. This preview does not create an MP3/WAV file or final MP4.</p>
+    </section>
+    <section class="subtitle-panel" aria-labelledby="subtitleHeading">
+      <div class="voice-panel-head"><div><span class="eyebrow gold">LIVE CAPTIONS · SUBTITLE FILE</span><h2 id="subtitleHeading">Subtitle studio</h2></div><span class="voice-chip">SRT EXPORT</span></div>
+      <p class="voice-description">Narration chalte waqt yahan current line dikhegi. SRT timing browser ke word-boundary support par depend karti hai; fallback timing estimate hogi.</p>
+      <div class="caption-preview" id="captionPreview" aria-live="polite">Your live subtitles will appear here when narration starts.</div>
+      <div class="subtitle-actions">
+        <button class="gold-btn" id="downloadSrt" disabled>Download subtitles (.srt)</button>
+        <button class="small-btn" id="copySubtitles" disabled>Copy subtitle text</button>
+      </div>
+      <p class="voice-status" id="subtitleStatus">Generate or open a script, then play narration to collect subtitle timing.</p>
+      <p class="voice-note">SRT file can be uploaded separately to YouTube. Phase 9 can also burn scene-wise captions into the exported WebM; review subtitle timing before publishing.</p>
+    </section>
+    <div class="scene-editor-heading"><div><h2 class="subheading">Cinematic scene editor</h2><p class="voice-description">Har scene ka visual direction, duration, Philosopher action aur camera movement set karo. Camera movement final WebM render mein apply hoti hai.</p></div><div class="scene-heading-actions"><button class="small-btn" id="directScenes">✦ AI-style director pass</button><button class="small-btn" id="addScene">＋ Add scene</button></div></div>
+    <section class="timeline-panel" aria-label="Professional scene timeline">
+      <div class="timeline-heading"><div><span class="eyebrow gold">PHASE 16 · EDITABLE TIMELINE</span><h3>Scene timeline</h3><p>Scene blocks are proportional to their duration. Tap a block to jump to that scene.</p></div><strong id="timelineTotal">Total runtime · 00:00</strong></div>
+      <div id="sceneTimeline" class="scene-timeline" role="group" aria-label="Select a scene from the timeline"></div>
+      <div class="timeline-scale"><span>00:00</span><span id="timelineEnd">00:00</span></div>
+    </section>
+    <div class="scene-editor-layout">
+      <div id="sceneList" class="scene-list"></div>
+      <aside class="scene-preview-panel">
+        <span class="eyebrow gold">SELECTED SCENE PREVIEW · PHASE 13 CAMERA MOTION</span>
+        <div class="cinema-preview nature-forest" id="scenePreview">
+          <div class="preview-stars"></div><div class="preview-sun"></div><div class="preview-horizon"></div>
+          <div class="preview-philosopher">Ψ</div><div class="preview-caption" id="scenePreviewCaption">A thought begins…</div>
+          <span class="preview-kind" id="scenePreviewKind">FOREST</span>
+        </div>
+        <label class="field-label">Preview scene<select id="previewSceneSelect"></select></label>
+        <p class="voice-note">Camera motion is applied in the final WebM render. This small preview remains a planning mockup, not a live camera simulation.</p>
+      </aside>
+    </div>
+
+    <section class="scene-ai-panel" aria-labelledby="sceneAiHeading">
+      <div class="voice-panel-head"><div><span class="eyebrow gold">PHASE 12 · LOCAL OPEN-SOURCE AI</span><h2 id="sceneAiHeading">AI cinematic scene generator</h2></div><span class="voice-chip">NO PAID API</span></div>
+      <p class="voice-description">ComfyUI ke through apne computer par image-generation model chalao. Generated image selected storyboard scene ke saath attach hogi aur final WebM renderer usi image ko background mein use karega.</p>
+      <div class="scene-ai-grid">
+        <label class="field-label">ComfyUI address<input id="comfyUrl" value="http://127.0.0.1:8188" spellcheck="false"></label>
+        <label class="field-label">Checkpoint filename<input id="comfyCheckpoint" value="sd_xl_base_1.0.safetensors" spellcheck="false"></label>
+        <label class="field-label">Image width<select id="comfyWidth"><option value="768">768 · faster</option><option value="1024" selected>1024 · detailed</option></select></label>
+        <label class="field-label">Image height<select id="comfyHeight"><option value="432" selected>432 · 16:9</option><option value="576">576 · 16:9 detailed</option><option value="1024">1024 · square</option></select></label>
+        <label class="field-label">Selected scene<select id="comfySceneSelect"><option value="">Open a project first</option></select></label>
+        <label class="field-label">Sampling steps<input id="comfySteps" type="number" min="8" max="40" value="22"></label>
+      </div>
+      <label class="field-label">Scene prompt<input id="comfyPrompt" placeholder="Ancient philosopher standing on a misty mountain at sunrise, cinematic film still…"></label>
+      <label class="field-label">Negative prompt<input id="comfyNegative" value="text, watermark, logo, blurry, low quality, distorted, extra limbs, oversaturated"></label>
+      <div class="scene-ai-actions"><button class="gold-btn" id="generateAiScene">✦ Generate selected scene</button><button class="small-btn" id="testComfyConnection">Test local connection</button><button class="small-btn" id="removeAiScene">Remove generated image</button></div>
+      <div class="scene-ai-preview"><img id="aiScenePreview" alt="Generated scene preview" hidden><div id="aiSceneEmpty">Generated scene image will appear here.</div></div>
+      <p class="voice-status" id="aiSceneStatus" role="status">Not connected. Start ComfyUI on your computer, enable browser CORS, then test the connection.</p>
+      <p class="voice-note">Requirements: ComfyUI, a compatible SD/SDXL checkpoint, disk space and preferably an NVIDIA GPU. Start ComfyUI with <code>--enable-cors-header</code>. Open this studio in a browser on the same computer as ComfyUI. A hosted HTTPS website may be blocked by browser network/security rules. Generated images are stored in this browser's IndexedDB; JSON project export does not include image binaries. Keep your model/checkpoint license in mind.</p>
+    </section>
+
+    <section class="thumbnail-panel" aria-labelledby="thumbnailHeading">
+      <div class="voice-panel-head"><div><span class="eyebrow gold">PHASE 11 · CHANNEL ART WORKSHOP</span><h2 id="thumbnailHeading">Cinematic thumbnail studio</h2></div><span class="voice-chip">LOCAL PNG EXPORT</span></div>
+      <p class="voice-description">Apne video ke liye original title-card / thumbnail banao. Design browser mein generate hota hai; koi paid image API ya external service nahi.</p>
+      <div class="thumbnail-layout">
+        <div class="thumbnail-controls">
+          <label class="field-label">Main headline<input id="thumbTitle" maxlength="70" placeholder="THE MEANING OF LIFE"></label>
+          <label class="field-label">Supporting line<input id="thumbSubtitle" maxlength="100" placeholder="A conversation about purpose"></label>
+          <div class="render-options">
+            <label class="field-label">Format<select id="thumbFormat"><option value="landscape">YouTube · 16:9 (1280×720)</option><option value="shorts">Shorts · 9:16 (1080×1920)</option></select></label>
+            <label class="field-label">Visual world<select id="thumbWorld"><option value="auto">Match storyboard</option><option value="forest">Forest</option><option value="mountain">Mountain</option><option value="ocean">Ocean</option><option value="space">Cosmos</option><option value="library">Ancient library</option></select></label>
+          </div>
+          <button class="gold-btn" id="updateThumbnail">↻ Update design</button>
+          <button class="small-btn" id="downloadThumbnail">Download thumbnail PNG</button>
+          <p class="voice-note">This creates a designed graphic, not a photorealistic AI image. Keep important text away from the edges, especially in Shorts.</p>
+        </div>
+        <div class="thumbnail-preview-wrap"><canvas id="thumbnailCanvas" width="1280" height="720" aria-label="Thumbnail preview"></canvas></div>
+      </div>
+    </section>
+    <section class="render-panel" aria-labelledby="renderHeading">
+      <div class="voice-panel-head"><div><span class="eyebrow gold">PHASE 16 · PROFESSIONAL TIMELINE + AUDIO MIXER</span><h2 id="renderHeading">Cinematic video studio</h2></div><span class="voice-chip">CINEMA EDITION</span></div>
+      <p class="voice-description">Render a film-style video with the interactive 3D Philosopher composited into each frame. Imported narration drives approximate audio-energy mouth movement on compatible rigged GLB models; background music, captions and cinematic scenes stay synchronized. Landscape and Shorts are supported.</p>
+  <div class="avatar-upload-panel">
+    <label class="field-label" for="avatarModelFile">Your Philosopher model (optional · free)</label>
+    <div class="avatar-upload-row"><input id="avatarModelFile" type="file" accept=".glb,model/gltf-binary"><span>Upload a licensed rigged .GLB (max 80 MB). For mouth animation, the model should include jaw / viseme blendshapes.</span></div>
+    <p class="micro-note" id="avatarModelStatus">Without a custom model, the built-in stylized 3D bust remains available. No human-realistic model is bundled.</p>
+  </div>
+      <div class="render-audio-panel">
+        <h3>Audio & subtitles</h3>
+        <div class="render-options">
+          <label class="field-label">Narration audio file (optional)
+            <input id="renderNarrationFile" type="file" accept="audio/*">
+          </label>
+          <label class="field-label">Background music file (optional)
+            <input id="renderMusicFile" type="file" accept="audio/*">
+          </label>
+          <label class="field-label">Ambient / sound-effects bed (optional)
+            <input id="renderSfxFile" type="file" accept="audio/*">
+          </label>
+          <label class="field-label">Narration volume <output id="narrationVolumeValue">100%</output>
+            <input id="narrationVolume" type="range" min="0" max="100" value="100">
+          </label>
+          <label class="field-label">Music volume <output id="musicVolumeValue">18%</output>
+            <input id="musicVolume" type="range" min="0" max="100" value="18">
+          </label>
+          <label class="field-label">Sound-effects volume <output id="sfxVolumeValue">12%</output>
+            <input id="sfxVolume" type="range" min="0" max="100" value="12">
+          </label>
+          <label class="field-label">Audio fade-in
+            <select id="audioFadeIn"><option value="0">Off</option><option value="1" selected>1 second</option><option value="2">2 seconds</option><option value="3">3 seconds</option><option value="5">5 seconds</option></select>
+          </label>
+          <label class="field-label">Audio fade-out
+            <select id="audioFadeOut"><option value="0">Off</option><option value="1">1 second</option><option value="2" selected>2 seconds</option><option value="3">3 seconds</option><option value="5">5 seconds</option></select>
+          </label>
+        </div>
+        <label class="render-check"><input id="duckMusic" type="checkbox" checked> Auto-duck background music while narration is speaking</label>
+        <label class="render-check"><input id="burnSubtitles" type="checkbox" checked> Burn cinematic scene captions into video</label>
+        <p class="voice-note">Phase 15 mixer: narration, music and ambience can be balanced separately, with fade-in / fade-out and automatic music ducking. Ambient file repeats as a low-volume bed during the film. Browser live Play Voice is not captured as an audio file.</p>
+      </div>
+      <div class="render-options phase14-controls">
+        <label class="field-label">Scene transition
+          <select id="sceneTransition"><option value="crossfade" selected>Soft crossfade</option><option value="dip-black">Fade through black</option><option value="wipe">Cinematic wipe</option><option value="cut">Hard cut</option></select>
+        </label>
+        <label class="field-label">Transition duration
+          <select id="transitionDuration"><option value="0.5">0.5 seconds</option><option value="0.8" selected>0.8 seconds</option><option value="1.2">1.2 seconds</option><option value="1.6">1.6 seconds</option></select>
+        </label>
+        <label class="field-label">Color grade
+          <select id="cinemaLook"><option value="gold" selected>Warm gold film</option><option value="teal">Teal & amber</option><option value="vintage">Vintage film</option><option value="moonlight">Cool moonlight</option><option value="clean">Clean natural</option></select>
+        </label>
+      </div>
+      <p class="voice-note">Phase 14: transitions and subtle color grades are rendered into the exported WebM. Transition time is added between scenes, so the final runtime may be slightly longer. Phase 16: scene durations and optional custom captions are editable in the timeline above.</p>
+      <div class="render-options">
+        <label class="field-label">Video format
+          <select id="renderFormat"><option value="landscape">YouTube landscape · 16:9</option><option value="portrait">YouTube Shorts · 9:16</option></select>
+        </label>
+        <label class="field-label">Quality
+          <select id="renderQuality"><option value="1080">1080p · cinema (best on desktop)</option><option value="720" selected>720p · recommended</option><option value="480">480p · mobile / smaller file</option></select>
+        </label>
+      </div>
+      <div class="render-buttons">
+        <button class="gold-btn" id="renderVideoBtn">▶ Render video</button>
+        <button class="small-btn" id="cancelRenderBtn" disabled>Cancel render</button>
+        <a class="small-btn render-download" id="downloadRenderedVideo" hidden download="ai-philosopher-studio.webm">Download video (.webm)</a>
+      </div>
+      <div class="render-progress-track"><div id="renderProgressBar"></div></div>
+      <p class="voice-status" id="renderStatus" role="status">Ready to render. Keep this page open until rendering finishes.</p>
+      <video id="renderedVideoPreview" controls playsinline hidden></video>
+      <p class="voice-note">Export is WebM, not MP4. Imported narration and music are mixed into the video; browser Play Voice is not captured automatically. Use MP3/WAV for best compatibility. 1080p may be slow or memory-intensive on phones; use 480p/720p on mobile.</p>
+    </section>
+    <div class="export-row"><button class="gold-btn" id="downloadScript">Download script (.txt)</button><button class="small-btn" id="downloadProject">Export project JSON</button></div>
+    <p class="render-honesty">Phase 10 composites the on-screen 3D avatar into a cinematic WebM and drives approximate mouth movement from imported narration audio. Realism depends on the licensed GLB model and its facial blendshapes. This does not generate photorealistic footage or phoneme-perfect lip-sync. MP4 conversion is not included. Keep scenes concise on mobile.</p>
+  </div>
+</section>
+
+<section class="view" id="projectsView"><div class="page-title"><span class="eyebrow gold">YOUR LOCAL WORKSPACE</span><h1>My projects</h1><p>Saved on this device in this browser. Export JSON to keep a backup.</p></div><div id="projectList" class="project-list"></div></section>
+
+<section class="view" id="youtubeView"><div class="page-title"><span class="eyebrow gold">READY FOR YOUR CHANNEL</span><h1>YouTube studio</h1><p>Prepare publishing details for both long-form videos and Shorts.</p></div>
+<div class="youtube-grid"><article><span class="yt-icon">▶</span><h2>Long-form video</h2><p>Landscape 16:9 · Recommended thumbnail 1280 × 720 · Title, description and tags.</p></article><article><span class="yt-icon">▯</span><h2>YouTube Shorts</h2><p>Vertical 9:16 · Short hook · Captions safe within mobile screen margins.</p></article></div>
+<div class="form-panel yt-form"><label class="field-label">Channel name (optional)<input id="channelName" placeholder="Your channel name"></label><label class="field-label">Video title<input id="ytTitle" placeholder="A thought-provoking title"></label><label class="field-label">Description<textarea id="ytDescription" rows="4" placeholder="Video description…"></textarea></label><label class="field-label">Tags<input id="ytTags" placeholder="philosophy, life, wisdom…"></label><button class="gold-btn" id="copyMeta">Copy YouTube details</button><p class="micro-note">This prepares copy-ready metadata. Direct YouTube upload/API connection is not included and no Google login is required.</p></div>
+</section>
+
+<section class="view" id="guideView"><div class="page-title"><span class="eyebrow gold">NO-COST BUILD PRINCIPLES</span><h1>Free setup guide</h1><p>We will not add paid accounts, subscriptions, memberships or hidden billing.</p></div><div class="guide-list">
+<article><b>AI script generation</b><p>Cloudflare Workers AI can be used within whatever free allowance is currently available to your account. If a payment method or paid upgrade is demanded, stop and do not enable it.</p></article>
+<article><b>3D Philosopher</b><p>Three.js is open source. A genuinely realistic avatar needs a compatible 3D model asset; the current on-screen figure is an explicitly labelled visual placeholder, not a working 3D human.</p></article>
+<article><b>Local AI cinematic scenes (Phase 12)</b><p>Optional ComfyUI integration runs an open-source image model on your own computer. No paid image API key is used, but you need ComfyUI, a compatible checkpoint, storage and preferably a GPU. The browser must be able to reach the local ComfyUI server; hosted HTTPS pages may be blocked by browser security. Generated images stay in this browser's IndexedDB and are not embedded in project JSON exports.</p></article>
+<article><b>Voice and video rendering</b><p>We will prefer browser-native speech features and open-source tools. Browser voice support varies. Phase 9 uses browser-local WebM rendering with imported audio. MP4 and photorealistic generated footage remain future optional upgrades.</p></article>
+<article><b>YouTube publishing</b><p>Final upload can be done manually using the exported MP4 and copy-ready metadata. Direct upload integration is a later optional feature, not required to make videos.</p></article>
+</div></section>
+<footer>AI PHILOSOPHER STUDIO <span>THINK DEEPER. DISCUSS FREELY. CREATE WISDOM.</span></footer>
+</main></div>
+<script type="module" src="/js/avatar.js"></script>
+<script src="/app.js"></script>
+</body></html>
